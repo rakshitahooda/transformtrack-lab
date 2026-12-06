@@ -1,5 +1,7 @@
 # TransformTrack Lab
 
+[![Checks](https://github.com/rakshitahooda/transformtrack-lab/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/rakshitahooda/transformtrack-lab/actions/workflows/checks.yml)
+
 An original interactive learning prototype about object identity during physical change. It pairs real footage of a watch repair with three separate, synthetic case studies: a travel mug, a TV remote with its cover and AAA cells, and a USB drive with a protective cap.
 
 The watch clip is real, but the app does not run computer vision on it; its chapter notes are manual. Every mask, track ID, overlap score, split/merge proposal, and branching path in the case-study area is generated from hand-authored synthetic shapes. The remote and USB examples teach how a state graph can describe parts; they are not detections from footage. This is not a reproduction of TIPO, a trained real-world tracker, a robotics system, or a VISTA benchmark result.
