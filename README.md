@@ -77,4 +77,6 @@ The real-video chapter labels are manual observations, not tracking results. No 
 
 The prototype does not download or redistribute VISTA data.
 
-The repository’s `LICENSE` covers project code. The included Pexels stock footage is not relicensed under MIT; see [`MEDIA_LICENSES.md`](MEDIA_LICENSES.md) for its separate terms and attribution.
+## License
+
+The repository’s `LICENSE` covers the project code and original materials, released under the MIT License. The included Pexels stock footage is separate: it is not relicensed under MIT. See [`MEDIA_LICENSES.md`](MEDIA_LICENSES.md) for its separate terms and attribution.
