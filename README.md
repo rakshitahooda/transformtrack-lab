@@ -29,6 +29,28 @@ The watch clip is real, but the app does not run computer vision on it; its chap
 
 If `py` is not recognized, use `python`. The local URL is reachable only on the computer running the server.
 
+## Setup on macOS or Linux
+
+1. Install Python 3.10 or newer, then open a terminal in the extracted `transformtrack-lab` folder.
+2. Create and activate a virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install the listed dependencies and start the local web app:
+
+   ```bash
+   python -m pip install --upgrade pip
+   python -m pip install -r requirements.txt
+   python server.py
+   ```
+
+4. On the same computer, open http://127.0.0.1:8000. Leave the terminal open while using the demo. Press Ctrl+C to stop it.
+
+The server binds to 127.0.0.1 only, so the local URL is reachable only on the computer running it.
+
 ## What to explore
 
 - Open the [captioned demo video](media/transformtrack-demo.mp4). It starts with real watch-repair footage, then shows original illustrative remote-control and USB state diagrams.
@@ -58,6 +80,12 @@ Run from the project folder:
 
 ```powershell
 py -m unittest discover -s tests -v
+```
+
+On macOS or Linux, after activating the virtual environment, the same command is:
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 The 12 tests cover generated masks, overlap calculations, mug/remote/USB case content, graph branches, video serving, and the Flask API. They do not evaluate real-video tracking.
