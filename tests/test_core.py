@@ -58,5 +58,18 @@ class TrackerTests(unittest.TestCase):
 
     def test_bad_frame(self):
         with self.assertRaises(ValueError):make_mask(8)
+        with self.assertRaises(ValueError):make_mask(True)
+        with self.assertRaises(ValueError):make_mask(1.5)
+        with self.assertRaises(ValueError):make_mask("1")
+
+    def test_infer_transition_rejects_bad_coverage_and_shapes(self):
+        with self.assertRaises(ValueError):infer_transition([],[],min_coverage=-0.1)
+        with self.assertRaises(ValueError):infer_transition([],[],min_coverage=1.1)
+        with self.assertRaises(ValueError):infer_transition([],[],min_coverage=float('nan'))
+        with self.assertRaises(ValueError):infer_transition([],[],min_coverage=True)
+        a=np.zeros((4,4),bool); b=np.zeros((5,5),bool)
+        with self.assertRaises(ValueError):infer_transition([Instance('a','a',a)],[Instance('b','b',b)])
+        self.assertEqual(infer_transition([],[],min_coverage=0),[])
+        self.assertEqual(infer_transition([],[],min_coverage=1),[])
 
 if __name__=='__main__':unittest.main()

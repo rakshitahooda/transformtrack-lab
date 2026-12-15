@@ -59,7 +59,15 @@ def _measure(a: np.ndarray, b: np.ndarray) -> dict:
 
 def infer_transition(previous, current, min_coverage=.08):
     """Use mask overlap to propose splits/merges; this is not semantic validation."""
-    previous,current=list(previous),list(current); links={}
+    if isinstance(min_coverage, bool) or not isinstance(min_coverage, (int, float)):
+        raise ValueError("min_coverage must be a number between 0 and 1")
+    if not 0.0 <= float(min_coverage) <= 1.0:  # also rejects NaN: comparisons are False
+        raise ValueError("min_coverage must be a number between 0 and 1")
+    previous,current=list(previous),list(current)
+    shapes={a.mask.shape for a in previous} | {b.mask.shape for b in current}
+    if len(shapes) > 1:
+        raise ValueError("all masks in a transition must have the same shape")
+    links={}
     for i,a in enumerate(previous):
         for j,b in enumerate(current):
             score=_measure(a.mask,b.mask)
@@ -127,7 +135,7 @@ def build_demo():
 
 
 def make_mask(index):
-    if not 0<=index<8: raise ValueError('frame index must be 0..7')
+    if isinstance(index, bool) or not isinstance(index, int) or not 0<=index<8: raise ValueError('frame index must be an integer in 0..7')
     return _draw(index)
 
 
