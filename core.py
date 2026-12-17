@@ -64,6 +64,12 @@ def infer_transition(previous, current, min_coverage=.08):
     if not 0.0 <= float(min_coverage) <= 1.0:  # also rejects NaN: comparisons are False
         raise ValueError("min_coverage must be a number between 0 and 1")
     previous,current=list(previous),list(current)
+    for name,group in (("previous",previous),("current",current)):
+        keys=[a.key for a in group]
+        if len(set(keys)) != len(keys):
+            raise ValueError(f"duplicate instance keys in {name}")
+        if any(getattr(a.mask,"ndim",None) != 2 for a in group):
+            raise ValueError("all masks in a transition must be two-dimensional")
     shapes={a.mask.shape for a in previous} | {b.mask.shape for b in current}
     if len(shapes) > 1:
         raise ValueError("all masks in a transition must have the same shape")

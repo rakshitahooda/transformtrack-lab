@@ -72,4 +72,14 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(infer_transition([],[],min_coverage=0),[])
         self.assertEqual(infer_transition([],[],min_coverage=1),[])
 
+    def test_infer_transition_rejects_duplicate_keys_and_non_2d_masks(self):
+        a=np.zeros((4,4),bool); b=np.zeros((4,4),bool)
+        with self.assertRaises(ValueError):infer_transition([Instance('a','a',a),Instance('a','again',b)],[Instance('c','c',b)])
+        with self.assertRaises(ValueError):infer_transition([Instance('a','a',a)],[Instance('c','c',b),Instance('c','again',b)])
+        volume=np.zeros((2,4,4),bool)
+        with self.assertRaises(ValueError):infer_transition([Instance('a','a',volume)],[Instance('b','b',volume)])
+        # The same key continuing across frames is a normal track, not a duplicate.
+        a[0:2,:]=True
+        self.assertEqual(infer_transition([Instance('a','a',a)],[Instance('a','a',a)]),[])
+
 if __name__=='__main__':unittest.main()
