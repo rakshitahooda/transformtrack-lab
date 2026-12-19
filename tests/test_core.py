@@ -82,4 +82,10 @@ class TrackerTests(unittest.TestCase):
         a[0:2,:]=True
         self.assertEqual(infer_transition([Instance('a','a',a)],[Instance('a','a',a)]),[])
 
+    def test_infer_transition_rejects_blank_keys_and_labels(self):
+        a=np.zeros((4,4),bool); b=np.zeros((4,4),bool)
+        for bad in (Instance(' ','a',a), Instance('', 'a', a), Instance(1,'a',a), Instance(None,'a',a), Instance('a',' ',a), Instance('a','',a), Instance('a',2,b)):
+            with self.assertRaises(ValueError): infer_transition([bad],[Instance('b','b',b)])
+            with self.assertRaises(ValueError): infer_transition([Instance('a','a',a)],[bad])
+
 if __name__=='__main__':unittest.main()

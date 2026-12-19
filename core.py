@@ -65,6 +65,8 @@ def infer_transition(previous, current, min_coverage=.08):
         raise ValueError("min_coverage must be a number between 0 and 1")
     previous,current=list(previous),list(current)
     for name,group in (("previous",previous),("current",current)):
+        if any(not isinstance(getattr(a,"key",None),str) or not a.key.strip() or not isinstance(getattr(a,"label",None),str) or not a.label.strip() for a in group):
+            raise ValueError(f"instance keys and labels in {name} must be non-blank strings")
         keys=[a.key for a in group]
         if len(set(keys)) != len(keys):
             raise ValueError(f"duplicate instance keys in {name}")
