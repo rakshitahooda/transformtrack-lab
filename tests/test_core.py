@@ -82,6 +82,14 @@ class TrackerTests(unittest.TestCase):
         a[0:2,:]=True
         self.assertEqual(infer_transition([Instance('a','a',a)],[Instance('a','a',a)]),[])
 
+    def test_infer_transition_rejects_non_iterable_instance_groups(self):
+        a=np.zeros((4,4),bool); inst=Instance('a','a',a)
+        for bad in (None,42,"a-again",inst):
+            with self.assertRaisesRegex(ValueError,"iterable of instances"):infer_transition(bad,[inst])
+            with self.assertRaisesRegex(ValueError,"iterable of instances"):infer_transition([inst],bad)
+        # One-shot iterables are consumed once and still work.
+        self.assertEqual(infer_transition(iter([inst]),iter([inst])),[])
+
     def test_infer_transition_rejects_blank_keys_and_labels(self):
         a=np.zeros((4,4),bool); b=np.zeros((4,4),bool)
         for bad in (Instance(' ','a',a), Instance('', 'a', a), Instance(1,'a',a), Instance(None,'a',a), Instance('a',' ',a), Instance('a','',a), Instance('a',2,b)):

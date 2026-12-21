@@ -57,13 +57,22 @@ def _measure(a: np.ndarray, b: np.ndarray) -> dict:
             "old_coverage":inter/aa if aa else 0.0,"new_coverage":inter/bb if bb else 0.0}
 
 
+def _instance_list(name, group):
+    if group is None or isinstance(group, (str, bytes)):
+        raise ValueError(f"{name} must be an iterable of instances")
+    try:
+        return list(group)
+    except TypeError:
+        raise ValueError(f"{name} must be an iterable of instances") from None
+
+
 def infer_transition(previous, current, min_coverage=.08):
     """Use mask overlap to propose splits/merges; this is not semantic validation."""
     if isinstance(min_coverage, bool) or not isinstance(min_coverage, (int, float)):
         raise ValueError("min_coverage must be a number between 0 and 1")
     if not 0.0 <= float(min_coverage) <= 1.0:  # also rejects NaN: comparisons are False
         raise ValueError("min_coverage must be a number between 0 and 1")
-    previous,current=list(previous),list(current)
+    previous,current=_instance_list("previous",previous),_instance_list("current",current)
     for name,group in (("previous",previous),("current",current)):
         if any(not isinstance(getattr(a,"key",None),str) or not a.key.strip() or not isinstance(getattr(a,"label",None),str) or not a.label.strip() for a in group):
             raise ValueError(f"instance keys and labels in {name} must be non-blank strings")
