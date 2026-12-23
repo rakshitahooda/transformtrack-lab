@@ -82,6 +82,16 @@ class TrackerTests(unittest.TestCase):
         a[0:2,:]=True
         self.assertEqual(infer_transition([Instance('a','a',a)],[Instance('a','a',a)]),[])
 
+    def test_infer_transition_rejects_non_boolean_masks(self):
+        good=np.zeros((4,4),bool); good[0:2,:]=True
+        as_bytes=np.zeros((4,4),np.uint8); as_bytes[0:2,:]=1
+        as_float=np.zeros((4,4),float); as_float[0:2,:]=1.0
+        as_int=np.zeros((4,4),int); as_int[0:2,:]=1
+        for bad in (as_bytes, as_float, as_int):
+            with self.assertRaisesRegex(ValueError,"boolean arrays"):infer_transition([Instance('a','a',bad)],[Instance('b','b',good)])
+            with self.assertRaisesRegex(ValueError,"boolean arrays"):infer_transition([Instance('a','a',good)],[Instance('b','b',bad)])
+        self.assertEqual(infer_transition([Instance('a','a',good)],[Instance('a','a',good)]),[])
+
     def test_infer_transition_rejects_non_iterable_instance_groups(self):
         a=np.zeros((4,4),bool); inst=Instance('a','a',a)
         for bad in (None,42,"a-again",inst):

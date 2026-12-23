@@ -81,6 +81,8 @@ def infer_transition(previous, current, min_coverage=.08):
             raise ValueError(f"duplicate instance keys in {name}")
         if any(getattr(a.mask,"ndim",None) != 2 for a in group):
             raise ValueError("all masks in a transition must be two-dimensional")
+        if any(getattr(a.mask,"dtype",None) != np.bool_ for a in group):
+            raise ValueError("all masks in a transition must be boolean arrays")
     shapes={a.mask.shape for a in previous} | {b.mask.shape for b in current}
     if len(shapes) > 1:
         raise ValueError("all masks in a transition must have the same shape")
