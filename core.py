@@ -12,6 +12,16 @@ class Instance:
     label: str
     mask: np.ndarray
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.key, str) or not self.key.strip():
+            raise ValueError("Instance key must be a nonempty string")
+        if not isinstance(self.label, str) or not self.label.strip():
+            raise ValueError("Instance label must be a nonempty string")
+        if not isinstance(self.mask, np.ndarray) or self.mask.dtype != np.bool_:
+            raise ValueError("Instance mask must be among boolean arrays: expected dtype bool")
+        if self.mask.ndim != 2:
+            raise ValueError("Instance mask must be a two-dimensional boolean array")
+
 
 def _draw(frame: int) -> np.ndarray:
     """Create a deterministic overhead view mask of a travel mug and loose lid."""

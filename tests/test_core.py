@@ -102,8 +102,18 @@ class TrackerTests(unittest.TestCase):
 
     def test_infer_transition_rejects_blank_keys_and_labels(self):
         a=np.zeros((4,4),bool); b=np.zeros((4,4),bool)
-        for bad in (Instance(' ','a',a), Instance('', 'a', a), Instance(1,'a',a), Instance(None,'a',a), Instance('a',' ',a), Instance('a','',a), Instance('a',2,b)):
-            with self.assertRaises(ValueError): infer_transition([bad],[Instance('b','b',b)])
-            with self.assertRaises(ValueError): infer_transition([Instance('a','a',a)],[bad])
+        # Blank or wrong-typed keys and labels now fail at construction.
+        for key,label in ((' ','a'),('', 'a'),(1,'a'),(None,'a'),('a',' '),('a',''),('a',2)):
+            with self.assertRaises(ValueError): Instance(key,label,a)
+        # infer_transition still guards duck-typed objects that bypass Instance.
+        class Fake:
+            key=' '; label='a'; mask=a
+        with self.assertRaises(ValueError): infer_transition([Fake()],[Instance('b','b',b)])
+    def test_instance_rejects_bad_masks_at_construction(self):
+        with self.assertRaisesRegex(ValueError,"boolean arrays"): Instance('a','a',np.zeros((4,4),np.uint8))
+        with self.assertRaisesRegex(ValueError,"boolean arrays"): Instance('a','a',[[True,False],[False,True]])
+        with self.assertRaises(ValueError): Instance('a','a',np.zeros((2,2,2),bool))
+        good=Instance('a','a',np.zeros((4,4),bool))
+        self.assertEqual(good.key,'a')
 
 if __name__=='__main__':unittest.main()
